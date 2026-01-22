@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madina Science Fair | معرض المدينة للعلوم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #333652;
+            --secondary-blue: #1800AD;
+            --accent-green: #4CA626;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --text-color: #1a1a1a;
+        }
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        color: var(--text-color);
+        overflow-x: hidden;
+        background: var(--white);
+    }
+
+    /* Language-specific styles */
+    body.lang-ar {
+        font-family: 'Tajawal', sans-serif;
+        direction: rtl;
+    }
+
+    body.lang-ar .side-menu {
+        left: auto;
+        right: 0;
+    }
+
+    body.lang-ar .main-content {
+        margin-left: 0;
+        margin-right: 280px;
+    }
+
+    body.lang-ar .language-toggle {
+        right: auto;
+        left: 30px;
+    }
+
+    /* Hide inactive language content */
+    body.lang-en [data-lang="ar"],
+    body.lang-ar [data-lang="en"] {
+        display: none !important;
+    }
+
+    /* Language Toggle */
+    .language-toggle {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        z-index: 1000;
+        background: var(--primary-blue);
+        color: var(--white);
+        border: none;
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(51, 54, 82, 0.3);
+    }
+
+    .language-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(51, 54, 82, 0.4);
+        background: var(--secondary-blue);
+    }
+
+    /* Side Menu */
+    .side-menu {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 280px;
+        height: 100vh;
+        background: linear-gradient(180deg, var(--primary-blue) 0%, #2a2d45 100%);
+        padding: 40px 30px;
+        display: flex;
+        flex-direction: column;
+        z-index: 100;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-logo {
+        margin-bottom: 60px;
+        text-align: center;
+    }
+
+    /* Logo Image - ADD YOUR LOGO HERE */
+    .logo-image {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logo-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Placeholder for logo */
+    .logo-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--secondary-blue), var(--accent-green));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--white);
+        font-family: 'Playfair Display', serif;
+    }
+
+    .logo-text {
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--white);
+        letter-spacing: -1px;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .logo-subtitle {
+        font-size: 10px;
+        color: var(--accent-green);
+        font-weight: 600;
+        letter-spacing: 2px;
+        margin-top: 8px;
+    }
+
+    .menu-items {
+        list-style: none;
+        flex-grow: 1;
+    }
+
+    .menu-items li {
+        margin-bottom: 8px;
+    }
+
+    .menu-items a {
+        display: block;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        padding: 16px 20px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .menu-items a::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--accent-green);
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    body.lang-ar .menu-items a::before {
+        left: auto;
+        right: 0;
+    }
+
+    .menu-items a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--white);
+        padding-left: 28px;
+    }
+
+    body.lang-ar .menu-items a:hover {
+        padding-left: 20px;
+        padding-right: 28px;
+    }
+
+    .menu-items a:hover::before {
+        transform: scaleY(1);
+    }
+
+    .menu-items a.active {
+        background: rgba(76, 166, 38, 0.2);
+        color: var(--accent-green);
+    }
+
+    .menu-footer {
+        margin-top: auto;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hosted-by {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.5);
+        letter-spacing: 2px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-left: 280px;
+        min-height: 100vh;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #e8eaf6 0%, var(--white) 50%, #f1f8e9 100%);
+    }
+
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.03;
+        pointer-events: none;
+    }
+
+    .science-pattern {
+        width: 100%;
+        height: 100%;
+        background-image: 
+            repeating-linear-gradient(45deg, var(--secondary-blue) 0px, var(--secondary-blue) 1px, transparent 1px, transparent 40px),
+            repeating-linear-gradient(-45deg, var(--accent-green) 0px, var(--accent-green) 1px, transparent 1px, transparent 40px);
+    }
+
+    .hero-content {
+        text-align: center;
+        z-index: 2;
+        padding: 0 40px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-label {
+        display: inline-block;
+        background: var(--accent-green);
+        color: var(--white);
+        padding: 8px 24px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 30px;
+        animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 96px;
+        font-weight: 900;
+        color: var(--primary-blue);
+        line-height: 1.1;
+        margin-bottom: 30px;
+        letter-spacing: -3px;
+        animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    .hero-subtitle {
+        font-size: 24px;
+        color: var(--secondary-blue);
+        font-weight: 400;
+        margin-bottom: 50px;
+        animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        animation: fadeInUp 1s ease-out 0.8s both;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+        padding: 18px 40px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .cta-primary {
+        background: var(--secondary-blue);
+        color: var(--white);
+    }
+
+    .cta-primary:hover {
+        background: var(--primary-blue);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(24, 0, 173, 0.3);
+    }
+
+    .cta-secondary {
+        background: transparent;
+        color: var(--primary-blue);
+        border: 2px solid var(--primary-blue);
+    }
+
+    .cta-secondary:hover {
+        background: var(--primary-blue);
+        color: var(--white);
+        transform: translateY(-3px);
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        color: var(--primary-blue);
+        letter-spacing: 2px;
+        font-weight: 600;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateX(-50%) translateY(0);
+        }
+        50% {
+            transform: translateX(-50%) translateY(-10px);
+        }
+    }
+
+    /* Section Styles */
+    section {
+        padding: 120px 80px;
+    }
+
+    .section-header {
+        margin-bottom: 80px;
+    }
+
+    .section-label {
+        display: inline-block;
+        color: var(--accent-green);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 56px;
+        font-weight: 900;
+        color: var(--primary-blue);
+        line-height: 1.2;
+        letter-spacing: -2px;
+    }
+
+    /* Vision Section */
+    .vision-section {
+        background: var(--white);
+    }
+
+    .vision-content {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .vision-main {
+        margin-bottom: 60px;
+    }
+
+    .vision-text {
+        font-size: 20px;
+        line-height: 1.8;
+        color: var(--text-color);
+        font-weight: 300;
+    }
+
+    .vision-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .vision-card {
+        background: var(--light-gray);
+        padding: 50px 40px;
+        border-radius: 24px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .vision-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent-green);
+    }
+
+    .card-icon {
+        font-size: 48px;
+        margin-bottom: 24px;
+    }
+
+    .card-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-blue);
+        margin-bottom: 16px;
+    }
+
+    .card-text {
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--text-color);
+    }
+
+    /* Team Section */
+    .team-section {
+        background: linear-gradient(180deg, var(--light-gray) 0%, var(--white) 100%);
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .team-category {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .team-category:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .category-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--secondary-blue);
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 3px solid var(--accent-green);
+    }
+
+    .team-members {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .team-member {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .member-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--secondary-blue), var(--accent-green));
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 15px rgba(24, 0, 173, 0.2);
+    }
+
+    .member-avatar.lead {
+        width: 70px;
+        height: 70px;
+        font-size: 20px;
+        box-shadow: 0 6px 20px rgba(24, 0, 173, 0.3);
+    }
+
+    .member-name {
+        font-weight: 600;
+        color: var(--primary-blue);
+        font-size: 16px;
+    }
+
+    .member-role {
+        font-size: 13px;
+        color: var(--accent-green);
+        font-weight: 600;
+    }
+
+    /* Sponsors Section */
+    .sponsors-section {
+        background: var(--primary-blue);
+        color: var(--white);
+    }
+
+    .sponsors-section .section-label {
+        color: var(--accent-green);
+    }
+
+    .sponsors-section .section-title {
+        color: var(--white);
+    }
+
+    .sponsors-intro {
+        text-align: center;
+        font-size: 18px;
+        max-width: 800px;
+        margin: 0 auto 60px;
+        line-height: 1.8;
+        opacity: 0.9;
+    }
+
+    .sponsors-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-bottom: 80px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .sponsor-card {
+        background: var(--white);
+        padding: 60px 40px;
+        border-radius: 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sponsor-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+    }
+
+    .sponsor-card.platinum::before {
+        background: linear-gradient(90deg, #E5E4E2, #C0C0C0, #E5E4E2);
+    }
+
+    .sponsor-card.gold::before {
+        background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+    }
+
+    .sponsor-card.silver::before {
+        background: linear-gradient(90deg, #C0C0C0, #A8A8A8, #C0C0C0);
+    }
+
+    .sponsor-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .sponsor-badge {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-green);
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+    }
+
+    .sponsor-logo {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--primary-blue);
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .become-sponsor {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 60px;
+        border-radius: 24px;
+        backdrop-filter: blur(10px);
+        max-width: 800px;
+        margin: 80px auto 0;
+    }
+
+    .become-sponsor h3 {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .become-sponsor p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
+
+    .sponsor-cta {
+        background: var(--accent-green);
+        color: var(--white);
+        padding: 18px 40px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .sponsor-cta:hover {
+        background: var(--white);
+        color: var(--primary-blue);
+        transform: translateY(-3px);
+    }
+
+    /* Prizes Section */
+    .prizes-section {
+        background: var(--light-gray);
+    }
+
+    .prizes-intro {
+        text-align: center;
+        font-size: 18px;
+        max-width: 800px;
+        margin: 0 auto 60px;
+        line-height: 1.8;
+    }
+
+    .prizes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        margin-bottom: 80px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .prize-card {
+        background: var(--white);
+        padding: 50px 40px;
+        border-radius: 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        border: 3px solid transparent;
+    }
+
+    .prize-card.first {
+        border-color: #FFD700;
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    }
+
+    .prize-card.second {
+        border-color: #C0C0C0;
+        box-shadow: 0 10px 30px rgba(192, 192, 192, 0.3);
+    }
+
+    .prize-card.third {
+        border-color: #CD7F32;
+        box-shadow: 0 10px 30px rgba(205, 127, 50, 0.3);
+    }
+
+    .prize-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .prize-rank {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--accent-green);
+        color: var(--white);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    body.lang-ar .prize-rank {
+        right: auto;
+        left: 20px;
+    }
+
+    .prize-trophy {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+
+    .prize-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-blue);
+        margin-bottom: 16px;
+    }
+
+    .prize-amount {
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--secondary-blue);
+        margin-bottom: 30px;
+    }
+
+    .prize-benefits {
+        list-style: none;
+        text-align: left;
+    }
+
+    body.lang-ar .prize-benefits {
+        text-align: right;
+    }
+
+    .prize-benefits li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--medium-gray);
+        font-size: 14px;
+        color: var(--text-color);
+    }
+
+    .prize-benefits li:last-child {
+        border-bottom: none;
+    }
+
+    .prize-benefits li::before {
+        content: '✓';
+        color: var(--accent-green);
+        font-weight: 700;
+        margin-right: 10px;
+    }
+
+    body.lang-ar .prize-benefits li::before {
+        margin-right: 0;
+        margin-left: 10px;
+    }
+
+    .special-awards {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .special-awards h3 {
+        text-align: center;
+        font-size: 32px;
+        color: var(--primary-blue);
+        margin-bottom: 40px;
+    }
+
+    .special-awards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+
+    .special-award {
+        background: var(--white);
+        padding: 40px 30px;
+        border-radius: 16px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .special-award:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .award-icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+    }
+
+    .award-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary-blue);
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--primary-blue);
+        color: var(--white);
+        padding: 60px 80px 30px;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .footer-logo .logo-text {
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--white);
+        font-family: 'Playfair Display', serif;
+    }
+
+    .footer-logo .logo-subtitle {
+        font-size: 11px;
+        color: var(--accent-green);
+    }
+
+    .footer-info p {
+        font-size: 14px;
+        opacity: 0.8;
+        margin-bottom: 10px;
+    }
+
+    .footer-info .hosted {
+        font-size: 12px;
+        letter-spacing: 2px;
+        opacity: 0.6;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 13px;
+        opacity: 0.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .side-menu {
+            width: 240px;
+        }
+        
+        .main-content {
+            margin-left: 240px;
+        }
+
+        body.lang-ar .main-content {
+            margin-left: 0;
+            margin-right: 240px;
+        }
+        
+        .hero-title {
+            font-size: 72px;
+        }
+        
+        .vision-cards,
+        .team-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .sponsors-grid,
+        .prizes-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .special-awards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .side-menu {
+            width: 100%;
+            height: auto;
+            position: relative;
+            padding: 30px 20px;
+        }
+        
+        .main-content {
+            margin-left: 0;
+        }
+
+        body.lang-ar .main-content {
+            margin-right: 0;
+        }
+        
+        section {
+            padding: 80px 30px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+        }
+        
+        .section-title {
+            font-size: 36px;
+        }
+        
+        .vision-cards,
+        .team-grid,
+        .sponsors-grid,
+        .prizes-grid,
+        .special-awards-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .hero-cta {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .cta-primary,
+        .cta-secondary {
+            width: 100%;
+        }
+
+        .language-toggle {
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            font-size: 12px;
+        }
+
+        body.lang-ar .language-toggle {
+            right: auto;
+            left: 20px;
+        }
+    }
+
+    /* Apply Now Button */
+    .apply-now-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 999;
+        background: var(--accent-green);
+        color: var(--white);
+        padding: 18px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+        box-shadow: 0 6px 25px rgba(76, 166, 38, 0.4);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .apply-now-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(76, 166, 38, 0.5);
+        background: #3d8f1e;
+    }
+
+    .apply-now-btn::after {
+        content: '→';
+        font-size: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    body.lang-ar .apply-now-btn::after {
+        content: '←';
+    }
+
+    .apply-now-btn:hover::after {
+        transform: translateX(5px);
+    }
+
+    body.lang-ar .apply-now-btn:hover::after {
+        transform: translateX(-5px);
+    }
+
+    body.lang-ar .apply-now-btn {
+        right: auto;
+        left: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .apply-now-btn {
+            bottom: 20px;
+            right: 20px;
+            padding: 14px 28px;
+            font-size: 14px;
+        }
+
+        body.lang-ar .apply-now-btn {
+            right: auto;
+            left: 20px;
+        }
+    }
+</style>
+```
+
+</head>
+<body class="lang-en">
+    <!-- Language Toggle -->
+    <button class="language-toggle" id="languageToggle">عربي</button>
+
+```
+<!-- Side Menu -->
+<nav class="side-menu">
+    <div class="menu-logo">
+        <!-- LOGO PLACEHOLDER - Replace with your logo image -->
+                    <div class="logo-image">
+            <!-- LOGO: Beautiful MSF DNA design with bilingual text -->
+            <!-- The logo file shows a DNA helix design on blue background -->
+            <!-- To update: Replace the image source below with your logo file path -->
+            <img src="msf-logo.png" alt="MSF Logo" style="border-radius: 12px;">
+        </div>
+        </div>
+        <div class="logo-subtitle">
+            <span data-lang="en">MADINA SCIENCE FAIR</span>
+            <span data-lang="ar">معرض المدينة للعلوم</span>
+        </div>
+    </div>
+    
+    <ul class="menu-items">
+        <li><a href="#hero" class="menu-link active">
+            <span data-lang="en">Home</span>
+            <span data-lang="ar">الرئيسية</span>
+        </a></li>
+        <li><a href="#vision" class="menu-link">
+            <span data-lang="en">Our Vision</span>
+            <span data-lang="ar">رؤيتنا</span>
+        </a></li>
+        <li><a href="#team" class="menu-link">
+            <span data-lang="en">Our Team</span>
+            <span data-lang="ar">فريقنا</span>
+        </a></li>
+        <li><a href="#sponsors" class="menu-link">
+            <span data-lang="en">Sponsors</span>
+            <span data-lang="ar">الرعاة</span>
+        </a></li>
+        <li><a href="#prizes" class="menu-link">
+            <span data-lang="en">Prizes</span>
+            <span data-lang="ar">الجوائز</span>
+        </a></li>
+    </ul>
+
+    <div class="menu-footer">
+        <div class="hosted-by">
+            <span data-lang="en">HOSTED BY ALAQEEQ</span>
+            <span data-lang="ar">تستضيفه العقيق</span>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-background">
+            <div class="science-pattern"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-label">
+                <span data-lang="en">FIRST EVER</span>
+                <span data-lang="ar">الأول من نوعه</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-lang="en">MADINA<br/>SCIENCE FAIR</span>
+                <span data-lang="ar">معرض المدينة<br/>للعلوم</span>
+            </h1>
+            <p class="hero-subtitle">
+                <span data-lang="en">Where Young Minds Ignite Innovation</span>
+                <span data-lang="ar">حيث تشعل العقول الشابة الابتكار</span>
+            </p>
+            <div class="hero-cta">
+                <button class="cta-secondary">
+                    <span data-lang="en">Learn More</span>
+                    <span data-lang="ar">اعرف المزيد</span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span data-lang="en">Scroll to Explore</span>
+            <span data-lang="ar">مرر للاستكشاف</span>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="vision-section">
+        <div class="section-header">
+            <span class="section-label">
+                <span data-lang="en">OUR VISION</span>
+                <span data-lang="ar">رؤيتنا</span>
+            </span>
+            <h2 class="section-title">
+                <span data-lang="en">Building Tomorrow's<br/>Scientists Today</span>
+                <span data-lang="ar">بناء علماء الغد<br/>اليوم</span>
+            </h2>
+        </div>
+        <div class="vision-content">
+            <div class="vision-main">
+                <p class="vision-text">
+                    <span data-lang="en">The Madina Science Fair (MSF) represents a groundbreaking initiative: the first-ever Madina region-wide, open-invite Science Fair. We are creating a platform that brings together young scientific minds from across the region to showcase innovation, creativity, and excellence in scientific research and discovery.</span>
+                    <span data-lang="ar">يمثل معرض المدينة للعلوم (MSF) مبادرة رائدة: أول معرض علوم مفتوح على مستوى منطقة المدينة المنورة. نحن نخلق منصة تجمع العقول العلمية الشابة من جميع أنحاء المنطقة لعرض الابتكار والإبداع والتميز في البحث والاكتشاف العلمي.</span>
+                </p>
+            </div>
+            <div class="vision-cards">
+                <div class="vision-card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">
+                        <span data-lang="en">Our Mission</span>
+                        <span data-lang="ar">مهمتنا</span>
+                    </h3>
+                    <p class="card-text">
+                        <span data-lang="en">Foster a culture of scientific inquiry and innovation by providing an inclusive space for students to present projects and inspire the next generation.</span>
+                        <span data-lang="ar">تعزيز ثقافة الاستقصاء والابتكار العلمي من خلال توفير مساحة شاملة للطلاب لتقديم مشاريعهم وإلهام الجيل القادم.</span>
+                    </p>
+                </div>
+                <div class="vision-card">
+                    <div class="card-icon">💡</div>
+                    <h3 class="card-title">
+                        <span data-lang="en">Our Impact</span>
+                        <span data-lang="ar">تأثيرنا</span>
+                    </h3>
+                    <p class="card-text">
+                        <span data-lang="en">Create opportunities for students to shine, connect with peers, and engage with the scientific community in meaningful ways.</span>
+                        <span data-lang="ar">خلق فرص للطلاب للتألق والتواصل مع أقرانهم والتفاعل مع المجتمع العلمي بطرق مفيدة.</span>
+                    </p>
+                </div>
+                <div class="vision-card">
+                    <div class="card-icon">🏆</div>
+                    <h3 class="card-title">
+                        <span data-lang="en">Our Legacy</span>
+                        <span data-lang="ar">إرثنا</span>
+                    </h3>
+                    <p class="card-text">
+                        <span data-lang="en">Establish MSF as an annual celebration of discovery, growing stronger each year and catalyzing scientific excellence in Madina.</span>
+                        <span data-lang="ar">تأسيس معرض المدينة للعلوم كاحتفال سنوي بالاكتشاف، يزداد قوة كل عام ويحفز التميز العلمي في المدينة المنورة.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team-section">
+        <div class="section-header">
+            <span class="section-label">
+                <span data-lang="en">OUR TEAM</span>
+                <span data-lang="ar">فريقنا</span>
+            </span>
+            <h2 class="section-title">
+                <span data-lang="en">Meet the Executive Board</span>
+                <span data-lang="ar">تعرف على المجلس التنفيذي</span>
+            </h2>
+        </div>
+        <div class="team-grid">
+            <!-- Administration Team -->
+            <div class="team-category" style="grid-column: span 3;">
+                <h3 class="category-title">
+                    <span data-lang="en">Administration Team</span>
+                    <span data-lang="ar">فريق الإدارة</span>
+                </h3>
+                <div class="team-members" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                    <div class="team-member">
+                        <div class="member-avatar">MA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Mr. Mostafa Ali Ahmed</span><span data-lang="ar">السيد مصطفى علي أحمد</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">HE</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Ms. Huda Emara</span><span data-lang="ar">السيدة هدى عمارة</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">DS</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Ms. Doha Sobhy</span><span data-lang="ar">السيدة دهى صبحي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">NA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Nora Al Sharif</span><span data-lang="ar">نورا الشريف</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">SM</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Suhaib Massoudi</span><span data-lang="ar">صهيب مسعودي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Executive Board Leadership -->
+            <div class="team-category" style="grid-column: span 3;">
+                <h3 class="category-title">
+                    <span data-lang="en">Executive Board Leadership</span>
+                    <span data-lang="ar">قيادة المجلس التنفيذي</span>
+                </h3>
+                <div class="team-members" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 800px; margin: 0 auto;">
+                    <div class="team-member">
+                        <div class="member-avatar lead">MA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Mohamed Ayman</span><span data-lang="ar">محمد أيمن</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Head of Executive Board</span>
+                                <span data-lang="ar">رئيس المجلس التنفيذي</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar lead">FA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Faisal Alharbi</span><span data-lang="ar">فيصل الحربي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Head of Executive Board</span>
+                                <span data-lang="ar">رئيس المجلس التنفيذي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finance Team -->
+            <div class="team-category">
+                <h3 class="category-title">
+                    <span data-lang="en">Finance</span>
+                    <span data-lang="ar">المالية</span>
+                </h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar lead">HA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Haneen Ahmed</span><span data-lang="ar">حنين أحمد</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Lead</span>
+                                <span data-lang="ar">قائد الفريق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AY</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Ammar Yasser</span><span data-lang="ar">عمار ياسر</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AW</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Ahmad Wattar</span><span data-lang="ar">أحمد وتار</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organization Team -->
+            <div class="team-category">
+                <h3 class="category-title">
+                    <span data-lang="en">Organization</span>
+                    <span data-lang="ar">التنظيم</span>
+                </h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar lead">SA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Sulaiman Aljarboua</span><span data-lang="ar">سليمان الجربوع</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Lead</span>
+                                <span data-lang="ar">قائد الفريق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">MA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Mohamed Ayman</span><span data-lang="ar">محمد أيمن</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">JA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Jana Abdulaziz</span><span data-lang="ar">جنى عبدالعزيز</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Planning Team -->
+            <div class="team-category">
+                <h3 class="category-title">
+                    <span data-lang="en">Event Planning</span>
+                    <span data-lang="ar">تخطيط الحدث</span>
+                </h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar lead">ZA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Zaina Alayoubi</span><span data-lang="ar">زينة الايوبي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Lead</span>
+                                <span data-lang="ar">قائد الفريق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">SH</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Shaza Hammad</span><span data-lang="ar">شذى حماد</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">TZ</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Toleen Zaitony</span><span data-lang="ar">تولين زيتوني</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sponsorship Team -->
+            <div class="team-category">
+                <h3 class="category-title">
+                    <span data-lang="en">Sponsorship</span>
+                    <span data-lang="ar">الرعاية</span>
+                </h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar lead">IS</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Ilaf Saleh</span><span data-lang="ar">إيلاف صالح</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Lead</span>
+                                <span data-lang="ar">قائد الفريق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">FA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Faisal Alharbi</span><span data-lang="ar">فيصل الحربي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">JI</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Juleen Ismail</span><span data-lang="ar">جولين إسماعيل</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Team -->
+            <div class="team-category">
+                <h3 class="category-title">
+                    <span data-lang="en">Media</span>
+                    <span data-lang="ar">الإعلام</span>
+                </h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar lead">JA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Jwan Abdulhafeez</span><span data-lang="ar">جوان عبدالحفيظ</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Lead</span>
+                                <span data-lang="ar">قائد الفريق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AF</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Abdulaziz Fareed</span><span data-lang="ar">عبدالعزيز فريد</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">MQ</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Mohammad Alqaidi</span><span data-lang="ar">محمد القايدي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">RA</div>
+                        <div class="member-info">
+                            <div class="member-name">
+                                <span data-lang="en">Raghad Altayeb</span>
+                                <span data-lang="ar">رغد التايب</span>
+                            </div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academics & Research Team -->
+            <div class="team-category">
+                <h3 class="category-title">
+                    <span data-lang="en">Academics & Research</span>
+                    <span data-lang="ar">الأكاديمية والبحث</span>
+                </h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar lead">AO</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Ali Othman</span><span data-lang="ar">علي عثمان</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Lead</span>
+                                <span data-lang="ar">قائد الفريق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">HA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Hamza Assem</span><span data-lang="ar">حمزة عاصم</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">SA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Sara Aly</span><span data-lang="ar">سارة علي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AW</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Abdullah Wael</span><span data-lang="ar">عبدالله وائل</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteers Team -->
+            <div class="team-category">
+                <h3 class="category-title">
+                    <span data-lang="en">Volunteers</span>
+                    <span data-lang="ar">المتطوعين</span>
+                </h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar lead">WA</div>
+                        <div class="member-info">
+                            <div class="member-name"><span data-lang="en">Wasel Alahmadi</span><span data-lang="ar">وصل الأحمدي</span></div>
+                            <div class="member-role">
+                                <span data-lang="en">Lead</span>
+                                <span data-lang="ar">قائد الفريق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">OD</div>
+                        <div class="member-info">
+                            <div class="member-name">
+                                <span data-lang="en">Obai Dabbour</span>
+                                <span data-lang="ar">أبي دبور</span>
+                            </div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">HS</div>
+                        <div class="member-info">
+                            <div class="member-name">
+                                <span data-lang="en">Hanan Sandokji</span>
+                                <span data-lang="ar">حنان صندقجي</span>
+                            </div>
+                            <div class="member-role">
+                                <span data-lang="en">Member</span>
+                                <span data-lang="ar">عضو</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- Sponsors Section -->
+    <section id="sponsors" class="sponsors-section">
+        <div class="section-header">
+            <span class="section-label">
+                <span data-lang="en">PARTNERS</span>
+                <span data-lang="ar">الشركاء</span>
+            </span>
+            <h2 class="section-title">
+                <span data-lang="en">Our Sponsors</span>
+                <span data-lang="ar">رعاتنا</span>
+            </h2>
+        </div>
+        <div class="sponsors-content">
+            <p class="sponsors-intro">
+                <span data-lang="en">We're proud to partner with leading organizations who share our vision for scientific excellence and youth empowerment.</span>
+                <span data-lang="ar">نحن فخورون بالشراكة مع المؤسسات الرائدة التي تشاركنا رؤيتنا للتميز العلمي وتمكين الشباب.</span>
+            </p>
+            <div class="sponsors-grid">
+                <div class="sponsor-card platinum">
+                    <div class="sponsor-badge">
+                        <span data-lang="en">PLATINUM SPONSOR</span>
+                        <span data-lang="ar">راعي بلاتيني</span>
+                    </div>
+                    <div class="sponsor-logo">
+                        <span data-lang="en">Your Brand Here</span>
+                        <span data-lang="ar">علامتك التجارية هنا</span>
+                    </div>
+                </div>
+                <div class="sponsor-card gold">
+                    <div class="sponsor-badge">
+                        <span data-lang="en">GOLD SPONSOR</span>
+                        <span data-lang="ar">راعي ذهبي</span>
+                    </div>
+                    <div class="sponsor-logo">
+                        <span data-lang="en">Your Brand Here</span>
+                        <span data-lang="ar">علامتك التجارية هنا</span>
+                    </div>
+                </div>
+                <div class="sponsor-card gold">
+                    <div class="sponsor-badge">
+                        <span data-lang="en">GOLD SPONSOR</span>
+                        <span data-lang="ar">راعي ذهبي</span>
+                    </div>
+                    <div class="sponsor-logo">
+                        <span data-lang="en">Your Brand Here</span>
+                        <span data-lang="ar">علامتك التجارية هنا</span>
+                    </div>
+                </div>
+                <div class="sponsor-card silver">
+                    <div class="sponsor-badge">
+                        <span data-lang="en">SILVER SPONSOR</span>
+                        <span data-lang="ar">راعي فضي</span>
+                    </div>
+                    <div class="sponsor-logo">
+                        <span data-lang="en">Your Brand Here</span>
+                        <span data-lang="ar">علامتك التجارية هنا</span>
+                    </div>
+                </div>
+                <div class="sponsor-card silver">
+                    <div class="sponsor-badge">
+                        <span data-lang="en">SILVER SPONSOR</span>
+                        <span data-lang="ar">راعي فضي</span>
+                    </div>
+                    <div class="sponsor-logo">
+                        <span data-lang="en">Your Brand Here</span>
+                        <span data-lang="ar">علامتك التجارية هنا</span>
+                    </div>
+                </div>
+                <div class="sponsor-card silver">
+                    <div class="sponsor-badge">
+                        <span data-lang="en">SILVER SPONSOR</span>
+                        <span data-lang="ar">راعي فضي</span>
+                    </div>
+                    <div class="sponsor-logo">
+                        <span data-lang="en">Your Brand Here</span>
+                        <span data-lang="ar">علامتك التجارية هنا</span>
+                    </div>
+                </div>
+            </div>
+            <div class="become-sponsor">
+                <h3>
+                    <span data-lang="en">Become a Sponsor</span>
+                    <span data-lang="ar">كن راعياً</span>
+                </h3>
+                <p>
+                    <span data-lang="en">Partner with us to inspire the next generation of scientists and innovators.</span>
+                    <span data-lang="ar">شاركنا في إلهام الجيل القادم من العلماء والمبتكرين.</span>
+                </p>
+                <button class="sponsor-cta">
+                    <span data-lang="en">Get Sponsorship Info</span>
+                    <span data-lang="ar">احصل على معلومات الرعاية</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section id="prizes" class="prizes-section">
+        <div class="section-header">
+            <span class="section-label">
+                <span data-lang="en">REWARDS</span>
+                <span data-lang="ar">المكافآت</span>
+            </span>
+            <h2 class="section-title">
+                <span data-lang="en">Prizes & Recognition</span>
+                <span data-lang="ar">الجوائز والتقدير</span>
+            </h2>
+        </div>
+        <div class="prizes-content">
+            <div class="prizes-intro">
+                <p>
+                    <span data-lang="en">Outstanding projects will receive recognition, prizes, and opportunities to connect with universities and research institutions.</span>
+                    <span data-lang="ar">ستحصل المشاريع المتميزة على التقدير والجوائز وفرص التواصل مع الجامعات ومؤسسات البحث.</span>
+                </p>
+            </div>
+
+            <!-- Total Prizes Banner -->
+            <div style="text-align: center; margin: 60px auto; max-width: 800px;">
+                <div style="background: linear-gradient(135deg, var(--secondary-blue), var(--accent-green)); padding: 60px; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+                    <div style="font-size: 48px; margin-bottom: 20px;">🏆</div>
+                    <h3 style="font-size: 56px; font-weight: 900; color: var(--white); margin-bottom: 10px; font-family: 'Playfair Display', serif;">
+                        <span data-lang="en">20,000+ SAR</span>
+                        <span data-lang="ar">أكثر من ٢٠٬٠٠٠ ريال</span>
+                    </h3>
+                    <p style="font-size: 24px; color: rgba(255,255,255,0.9); font-weight: 600;">
+                        <span data-lang="en">In Total Prizes</span>
+                        <span data-lang="ar">إجمالي الجوائز</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="prizes-grid" style="display: none;">
+                <div class="prize-card first">
+                    <div class="prize-rank">
+                        <span data-lang="en">1st</span>
+                        <span data-lang="ar">١</span>
+                    </div>
+                    <div class="prize-trophy">🥇</div>
+                    <h3 class="prize-title">
+                        <span data-lang="en">Grand Prize</span>
+                        <span data-lang="ar">الجائزة الكبرى</span>
+                    </h3>
+                    <div class="prize-amount">
+                        <span data-lang="en">15,000 SAR</span>
+                        <span data-lang="ar">١٥٬٠٠٠ ريال</span>
+                    </div>
+                    <ul class="prize-benefits">
+                        <li>
+                            <span data-lang="en">Cash Prize</span>
+                            <span data-lang="ar">جائزة نقدية</span>
+                        </li>
+                        <li>
+                            <span data-lang="en">Trophy & Certificate</span>
+                            <span data-lang="ar">كأس وشهادة</span>
+                        </li>
+                        <li>
+                            <span data-lang="en">University Mentorship</span>
+                            <span data-lang="ar">إرشاد جامعي</span>
+                        </li>
+                        <li>
+                            <span data-lang="en">Media Feature</span>
+                            <span data-lang="ar">تغطية إعلامية</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="prize-card second">
+                    <div class="prize-rank">
+                        <span data-lang="en">2nd</span>
+                        <span data-lang="ar">٢</span>
+                    </div>
+                    <div class="prize-trophy">🥈</div>
+                    <h3 class="prize-title">
+                        <span data-lang="en">Second Place</span>
+                        <span data-lang="ar">المركز الثاني</span>
+                    </h3>
+                    <div class="prize-amount">
+                        <span data-lang="en">10,000 SAR</span>
+                        <span data-lang="ar">١٠٬٠٠٠ ريال</span>
+                    </div>
+                    <ul class="prize-benefits">
+                        <li>
+                            <span data-lang="en">Cash Prize</span>
+                            <span data-lang="ar">جائزة نقدية</span>
+                        </li>
+                        <li>
+                            <span data-lang="en">Trophy & Certificate</span>
+                            <span data-lang="ar">كأس وشهادة</span>
+                        </li>
+                        <li>
+                            <span data-lang="en">Research Opportunity</span>
+                            <span data-lang="ar">فرصة بحثية</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="prize-card third">
+                    <div class="prize-rank">
+                        <span data-lang="en">3rd</span>
+                        <span data-lang="ar">٣</span>
+                    </div>
+                    <div class="prize-trophy">🥉</div>
+                    <h3 class="prize-title">
+                        <span data-lang="en">Third Place</span>
+                        <span data-lang="ar">المركز الثالث</span>
+                    </h3>
+                    <div class="prize-amount">
+                        <span data-lang="en">5,000 SAR</span>
+                        <span data-lang="ar">٥٬٠٠٠ ريال</span>
+                    </div>
+                    <ul class="prize-benefits">
+                        <li>
+                            <span data-lang="en">Cash Prize</span>
+                            <span data-lang="ar">جائزة نقدية</span>
+                        </li>
+                        <li>
+                            <span data-lang="en">Trophy & Certificate</span>
+                            <span data-lang="ar">كأس وشهادة</span>
+                        </li>
+                        <li>
+                            <span data-lang="en">Industry Connection</span>
+                            <span data-lang="ar">تواصل صناعي</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="special-awards">
+                <h3>
+                    <span data-lang="en">Special Category Awards</span>
+                    <span data-lang="ar">جوائز الفئات الخاصة</span>
+                </h3>
+                <div class="special-awards-grid">
+                    <div class="special-award">
+                        <div class="award-icon">🔬</div>
+                        <div class="award-name">
+                            <span data-lang="en">Best Research Methodology</span>
+                            <span data-lang="ar">أفضل منهجية بحثية</span>
+                        </div>
+                    </div>
+                    <div class="special-award">
+                        <div class="award-icon">💡</div>
+                        <div class="award-name">
+                            <span data-lang="en">Most Innovative Project</span>
+                            <span data-lang="ar">المشروع الأكثر ابتكاراً</span>
+                        </div>
+                    </div>
+                    <div class="special-award">
+                        <div class="award-icon">🌍</div>
+                        <div class="award-name">
+                            <span data-lang="en">Best Environmental Impact</span>
+                            <span data-lang="ar">أفضل تأثير بيئي</span>
+                        </div>
+                    </div>
+                    <div class="special-award">
+                        <div class="award-icon">🎨</div>
+                        <div class="award-name">
+                            <span data-lang="en">Best Presentation</span>
+                            <span data-lang="ar">أفضل عرض تقديمي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-text">MSF</div>
+                <div class="logo-subtitle">
+                    <span data-lang="en">MADINA SCIENCE FAIR</span>
+                    <span data-lang="ar">معرض المدينة للعلوم</span>
+                </div>
+            </div>
+            <div class="footer-info">
+                <p>
+                    <span data-lang="en">The first-ever Madina region-wide open-invite Science Fair</span>
+                    <span data-lang="ar">أول معرض علوم مفتوح على مستوى منطقة المدينة المنورة</span>
+                </p>
+                <p class="hosted">
+                    <span data-lang="en">Hosted by Alaqeeq</span>
+                    <span data-lang="ar">تستضيفه العقيق</span>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                <span data-lang="en">© 2026 Madina Science Fair. All rights reserved.</span>
+                <span data-lang="ar">© ٢٠٢٦ معرض المدينة للعلوم. جميع الحقوق محفوظة.</span>
+            </p>
+        </div>
+    </footer>
+</main>
+
+<script>
+    // Language Toggle - FIXED VERSION
+    const languageToggle = document.getElementById('languageToggle');
+    const body = document.body;
+
+    // Load saved language or default to English
+    const savedLang = localStorage.getItem('msf-language') || 'en';
+    setLanguage(savedLang);
+
+    function setLanguage(lang) {
+        // Remove both possible language classes
+        body.classList.remove('lang-en', 'lang-ar');
+        // Add the new language class
+        body.classList.add(`lang-${lang}`);
+        
+        // Update toggle button text
+        languageToggle.textContent = lang === 'en' ? 'عربي' : 'English';
+        
+        // Save preference
+        localStorage.setItem('msf-language', lang);
+    }
+
+    languageToggle.addEventListener('click', () => {
+        const currentLang = body.classList.contains('lang-en') ? 'en' : 'ar';
+        const newLang = currentLang === 'en' ? 'ar' : 'en';
+        setLanguage(newLang);
+    });
+
+    // Smooth Scrolling
+    document.querySelectorAll('.menu-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Remove active class from all links
+            document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+            
+            // Add active class to clicked link
+            link.classList.add('active');
+            
+            // Smooth scroll to section
+            const targetId = link.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Update active menu item on scroll
+    const sections = document.querySelectorAll('section');
+    const menuLinks = document.querySelectorAll('.menu-link');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (window.pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        menuLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // CTA Buttons
+    document.querySelectorAll('.cta-primary').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = body.classList.contains('lang-en') ? 'en' : 'ar';
+            alert(lang === 'en' 
+                ? 'Registration opening soon!' 
+                : 'التسجيل سيفتح قريباً!');
+        });
+    });
+
+    document.querySelectorAll('.cta-secondary').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelector('#vision').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    document.querySelectorAll('.sponsor-cta').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = body.classList.contains('lang-en') ? 'en' : 'ar';
+            alert(lang === 'en' 
+                ? 'For sponsorship inquiries, contact:\nPhone: 0554356398\nEmail: madinasciencefair26@gmail.com' 
+                : 'للاستفسارات عن الرعاية، اتصل بـ:\nهاتف: 0554356398\nبريد إلكتروني: madinasciencefair26@gmail.com');
+        });
+    });
+
+    // Parallax effect on hero background
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const heroBackground = document.querySelector('.hero-background');
+        
+        if (heroBackground && scrolled < window.innerHeight) {
+            heroBackground.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+    });
+
+    console.log('MSF Website Loaded | معرض المدينة للعلوم');
+</script>
+
+<!-- Apply Now Floating Button -->
+<a href="https://tally.so/r/Pd9dz1" target="_blank" class="apply-now-btn">
+    <span data-lang="en">Apply Now</span>
+    <span data-lang="ar">قدم الآن</span>
+</a>
+```
+
+</body>
+</html>
+
+
+
+
